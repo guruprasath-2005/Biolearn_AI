@@ -1,0 +1,363 @@
+/* ===== KEYFRAME ANIMATIONS ===== */
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1)
+    }
+
+    50% {
+        opacity: 0.6;
+        transform: scale(0.85)
+    }
+}
+
+@keyframes floatCard1 {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(-1deg)
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(1deg)
+    }
+}
+
+@keyframes floatCard2 {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(1deg)
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(-1deg)
+    }
+}
+
+@keyframes scrollTrack {
+    0% {
+        transform: translateX(0)
+    }
+
+    100% {
+        transform: translateX(-50%)
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+@keyframes dnaWave {
+
+    0%,
+    100% {
+        transform: scaleX(1);
+        height: 100%
+    }
+
+    25% {
+        transform: scaleX(3);
+        height: 70%
+    }
+
+    75% {
+        transform: scaleX(1.5);
+        height: 85%
+    }
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0)
+    }
+}
+
+@keyframes toastOut {
+    from {
+        opacity: 1;
+        transform: translateX(0)
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(20px)
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0
+    }
+
+    100% {
+        background-position: 200% 0
+    }
+}
+
+@keyframes particleDrift {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0
+    }
+
+    10% {
+        opacity: 1
+    }
+
+    90% {
+        opacity: 0.5
+    }
+
+    100% {
+        transform: translateY(-100vh) translateX(var(--dx));
+        opacity: 0
+    }
+}
+
+@keyframes scoreCountUp {
+    from {
+        stroke-dashoffset: 314
+    }
+
+    to {
+        stroke-dashoffset: var(--target-offset)
+    }
+}
+
+@keyframes progressGrow {
+    from {
+        width: 0
+    }
+
+    to {
+        width: var(--target-width)
+    }
+}
+
+@keyframes barGrow {
+    from {
+        transform: scaleX(0)
+    }
+
+    to {
+        transform: scaleX(1)
+    }
+}
+
+@keyframes dotBounce {
+
+    0%,
+    60%,
+    100% {
+        transform: translateY(0)
+    }
+
+    30% {
+        transform: translateY(-6px)
+    }
+}
+
+@keyframes glowPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 20px rgba(6, 182, 212, 0.1)
+    }
+
+    50% {
+        box-shadow: 0 0 40px rgba(6, 182, 212, 0.3)
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0);
+        opacity: 1
+    }
+
+    100% {
+        transform: scale(4);
+        opacity: 0
+    }
+}
+
+/* ===== ELEMENT ANIMATIONS ===== */
+.page.active>* {
+    animation: fadeIn 0.4s ease
+}
+
+.feature-card {
+    animation: fadeInUp 0.5s ease both
+}
+
+.feature-card:nth-child(1) {
+    animation-delay: 0.05s
+}
+
+.feature-card:nth-child(2) {
+    animation-delay: 0.1s
+}
+
+.feature-card:nth-child(3) {
+    animation-delay: 0.15s
+}
+
+.feature-card:nth-child(4) {
+    animation-delay: 0.2s
+}
+
+.topic-card {
+    animation: fadeInUp 0.4s ease both
+}
+
+.path-unit {
+    animation: fadeInUp 0.4s ease both
+}
+
+.kpi-card {
+    animation: fadeInUp 0.4s ease both
+}
+
+.kpi-card:nth-child(1) {
+    animation-delay: 0.05s
+}
+
+.kpi-card:nth-child(2) {
+    animation-delay: 0.1s
+}
+
+.kpi-card:nth-child(3) {
+    animation-delay: 0.15s
+}
+
+.kpi-card:nth-child(4) {
+    animation-delay: 0.2s
+}
+
+.dash-card {
+    animation: fadeInUp 0.5s ease both
+}
+
+/* ===== SHIMMER LOADING SKELETON ===== */
+.skeleton {
+    background: linear-gradient(90deg, var(--bg-600) 0%, var(--bg-500) 50%, var(--bg-600) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: var(--radius-sm)
+}
+
+.skeleton-line {
+    height: 14px;
+    margin-bottom: 8px;
+    animation: shimmer 1.5s infinite;
+    background: linear-gradient(90deg, var(--bg-600) 0%, var(--bg-500) 50%, var(--bg-600) 100%);
+    background-size: 200% 100%;
+    border-radius: 4px
+}
+
+/* ===== TYPING INDICATOR ===== */
+.typing-dots {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    padding: 4px 0
+}
+
+.typing-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cyan);
+    animation: dotBounce 1.2s infinite
+}
+
+.typing-dots span:nth-child(2) {
+    animation-delay: 0.2s
+}
+
+.typing-dots span:nth-child(3) {
+    animation-delay: 0.4s
+}
+
+/* ===== RIPPLE EFFECT ===== */
+.ripple-container {
+    position: relative;
+    overflow: hidden
+}
+
+.ripple-container::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(6, 182, 212, 0.3);
+    width: 100px;
+    height: 100px;
+    top: var(--y);
+    left: var(--x);
+    transform: translate(-50%, -50%) scale(0);
+    animation: ripple 0.6s ease-out
+}
+
+/* ===== GLOW ANIMATION ===== */
+.glow-active {
+    animation: glowPulse 2s ease-in-out infinite
+}
+
+/* ===== TRANSITION CLASSES ===== */
+.slide-down {
+    animation: slideDown 0.3s ease
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.4s ease
+}

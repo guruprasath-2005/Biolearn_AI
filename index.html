@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioLearn AI – Personalized Biotechnology Learning Platform</title>
+  <meta name="description" content="AI-powered personalized biotechnology learning platform for school and university students. Adaptive content, quizzes, learning paths, and analytics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <div class="nav-brand">
+          <div class="brand-icon">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="20" fill="url(#brandGrad)"/>
+              <path d="M14 10 C14 10, 18 15, 14 20 C10 25, 14 30, 14 30" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M26 10 C26 10, 22 15, 26 20 C30 25, 26 30, 26 30" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="14" y1="15" x2="26" y2="15" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="14" y1="20" x2="26" y2="20" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="14" y1="25" x2="26" y2="25" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="brandGrad" x1="0" y1="0" x2="40" y2="40">
+                  <stop offset="0%" stop-color="#06b6d4"/>
+                  <stop offset="100%" stop-color="#7c3aed"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <span class="brand-name">BioLearn <span class="brand-ai">AI</span></span>
+        </div>
+        <div class="nav-menu" id="navMenu">
+          <a href="#" class="nav-link active" data-page="home" id="nav-home">Home</a>
+          <a href="#" class="nav-link" data-page="learn" id="nav-learn">Learn</a>
+          <a href="#" class="nav-link" data-page="quiz" id="nav-quiz">Quiz</a>
+          <a href="#" class="nav-link" data-page="path" id="nav-path">My Path</a>
+          <a href="#" class="nav-link" data-page="dashboard" id="nav-dashboard">Analytics</a>
+        </div>
+        <div class="nav-actions">
+          <div class="user-profile" id="userProfileBtn">
+            <div class="avatar">S</div>
+            <span class="user-name" id="navUserName">Student</span>
+          </div>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Pages -->
+    <main id="mainContent">
+      <!-- HOME PAGE -->
+      <section class="page active" id="page-home">
+        <!-- Hero Section -->
+        <div class="hero">
+          <div class="hero-bg">
+            <div class="dna-helix" aria-hidden="true">
+              <canvas id="dnaCanvas"></canvas>
+            </div>
+            <div class="particles" id="particles"></div>
+          </div>
+          <div class="hero-content">
+            <div class="hero-badge">
+              <span class="badge-dot"></span>
+              Powered by Advanced AI
+            </div>
+            <h1 class="hero-title">
+              Learn Biotechnology<br/>
+              <span class="gradient-text">Intelligently</span>
+            </h1>
+            <p class="hero-subtitle">
+              Your personalized AI tutor that adapts to your learning style, generates custom content, 
+              and tracks your progress through the fascinating world of biotechnology.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="getStartedBtn">
+                <span>Start Learning</span>
+                <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/></svg>
+              </button>
+              <button class="btn btn-outline" id="takeTourBtn">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"/></svg>
+                <span>Watch Demo</span>
+              </button>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-item">
+                <span class="stat-value">50+</span>
+                <span class="stat-label">Topics</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-item">
+                <span class="stat-value">AI</span>
+                <span class="stat-label">Generated</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-item">
+                <span class="stat-value">∞</span>
+                <span class="stat-label">Personalized</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="floating-cards">
+              <div class="float-card card-1">
+                <div class="fc-icon">🧬</div>
+                <div class="fc-text">
+                  <span class="fc-title">DNA Replication</span>
+                  <span class="fc-sub">Molecular Biology</span>
+                </div>
+              </div>
+              <div class="float-card card-2">
+                <div class="fc-icon">🔬</div>
+                <div class="fc-text">
+                  <span class="fc-title">PCR Technique</span>
+                  <span class="fc-sub">Lab Methods</span>
+                </div>
+              </div>
+              <div class="float-card card-3">
+                <div class="fc-icon">💉</div>
+                <div class="fc-text">
+                  <span class="fc-title">CRISPR-Cas9</span>
+                  <span class="fc-sub">Gene Editing</span>
+                </div>
+              </div>
+              <div class="float-card card-4">
+                <div class="progress-ring-container">
+                  <svg viewBox="0 0 60 60">
+                    <circle cx="30" cy="30" r="24" fill="none" stroke="rgba(6,182,212,0.2)" stroke-width="4"/>
+                    <circle cx="30" cy="30" r="24" fill="none" stroke="url(#ringGrad)" stroke-width="4" stroke-dasharray="113" stroke-dashoffset="28" stroke-linecap="round"/>
+                    <defs>
+                      <linearGradient id="ringGrad" x1="0" y1="0" x2="60" y2="60">
+                        <stop offset="0%" stop-color="#06b6d4"/>
+                        <stop offset="100%" stop-color="#7c3aed"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <span>75%</span>
+                </div>
+                <span class="fc-label">Progress</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="section features-section">
+          <div class="section-header">
+            <span class="section-tag">What Makes Us Different</span>
+            <h2 class="section-title">Four pillars of <span class="gradient-text">intelligent learning</span></h2>
+            <p class="section-desc">Every feature is designed to maximize your understanding and retention of biotechnology concepts.</p>
+          </div>
+          <div class="features-grid">
+            <div class="feature-card" data-feature="learn">
+              <div class="feature-icon-wrap">
+                <div class="feature-icon">🧠</div>
+              </div>
+              <h3>Adaptive Content</h3>
+              <p>AI generates explanations tailored to your current level — school or university — with real-world examples and interactive visuals.</p>
+              <button class="feature-btn" data-page="learn">Explore Topics →</button>
+            </div>
+            <div class="feature-card featured" data-feature="quiz">
+              <div class="feature-badge">Most Popular</div>
+              <div class="feature-icon-wrap">
+                <div class="feature-icon">📝</div>
+              </div>
+              <h3>Smart Quizzes</h3>
+              <p>Adaptive assessments that adjust difficulty based on your performance, with instant AI-powered explanations for every answer.</p>
+              <button class="feature-btn" data-page="quiz">Take a Quiz →</button>
+            </div>
+            <div class="feature-card" data-feature="path">
+              <div class="feature-icon-wrap">
+                <div class="feature-icon">🗺️</div>
+              </div>
+              <h3>Learning Path</h3>
+              <p>Your personalized curriculum built by AI. Track milestones, unlock new topics, and progress at your own pace.</p>
+              <button class="feature-btn" data-page="path">View My Path →</button>
+            </div>
+            <div class="feature-card" data-feature="dashboard">
+              <div class="feature-icon-wrap">
+                <div class="feature-icon">📊</div>
+              </div>
+              <h3>Analytics Dashboard</h3>
+              <p>Deep insights into your learning patterns, strengths, weaknesses, and AI-powered recommendations for improvement.</p>
+              <button class="feature-btn" data-page="dashboard">See Analytics →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topics Preview -->
+        <div class="section topics-section">
+          <div class="section-header">
+            <span class="section-tag">Explore Topics</span>
+            <h2 class="section-title">From fundamentals to <span class="gradient-text">cutting-edge research</span></h2>
+          </div>
+          <div class="topics-scroll">
+            <div class="topics-track" id="topicsTrack">
+              <div class="topic-pill" data-topic="DNA Structure">🧬 DNA Structure</div>
+              <div class="topic-pill" data-topic="Cell Biology">🔬 Cell Biology</div>
+              <div class="topic-pill" data-topic="CRISPR">✂️ CRISPR-Cas9</div>
+              <div class="topic-pill" data-topic="PCR">⚗️ PCR Technique</div>
+              <div class="topic-pill" data-topic="Protein Synthesis">🔗 Protein Synthesis</div>
+              <div class="topic-pill" data-topic="Genetic Engineering">🧪 Genetic Engineering</div>
+              <div class="topic-pill" data-topic="Bioinformatics">💻 Bioinformatics</div>
+              <div class="topic-pill" data-topic="Immunology">🛡️ Immunology</div>
+              <div class="topic-pill" data-topic="Stem Cells">🌱 Stem Cells</div>
+              <div class="topic-pill" data-topic="Fermentation">🫧 Fermentation</div>
+              <div class="topic-pill" data-topic="Enzyme Kinetics">⚗️ Enzyme Kinetics</div>
+              <div class="topic-pill" data-topic="Gene Therapy">💊 Gene Therapy</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Onboarding Setup -->
+        <div class="section setup-section" id="setupSection">
+          <div class="setup-card">
+            <div class="setup-icon">🚀</div>
+            <h2>Personalize Your Experience</h2>
+            <p>Tell us about yourself to get a learning experience built just for you.</p>
+            <div class="setup-form">
+              <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" id="userName" placeholder="Enter your name" class="form-input" />
+              </div>
+              <div class="form-group">
+                <label>Education Level</label>
+                <div class="level-selector">
+                  <button class="level-btn active" data-level="school" id="levelSchool">
+                    <span class="level-icon">🏫</span>
+                    <span class="level-name">School</span>
+                    <span class="level-desc">Grades 9-12</span>
+                  </button>
+                  <button class="level-btn" data-level="university" id="levelUniversity">
+                    <span class="level-icon">🎓</span>
+                    <span class="level-name">University</span>
+                    <span class="level-desc">Undergraduate+</span>
+                  </button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Focus Area</label>
+                <div class="focus-grid">
+                  <button class="focus-btn active" data-focus="General">🧬 General Biotech</button>
+                  <button class="focus-btn" data-focus="Molecular">🔬 Molecular Biology</button>
+                  <button class="focus-btn" data-focus="Genetics">🧪 Genetics</button>
+                  <button class="focus-btn" data-focus="Microbiology">🦠 Microbiology</button>
+                  <button class="focus-btn" data-focus="Biochemistry">⚗️ Biochemistry</button>
+                  <button class="focus-btn" data-focus="Bioinformatics">💻 Bioinformatics</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>API Key (Google Gemini) <span class="optional-tag">for AI features</span></label>
+                <div class="api-input-wrap">
+                  <input type="password" id="apiKeyInput" placeholder="AIza..." class="form-input" />
+                  <button class="api-toggle" id="apiToggle" title="Show/hide key">👁️</button>
+                </div>
+                <p class="api-hint">
+                  Get your free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. 
+                  Without a key, demo content is shown.
+                </p>
+              </div>
+              <button class="btn btn-primary btn-full" id="saveProfileBtn">
+                <span>Start My Learning Journey</span>
+                <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LEARN PAGE -->
+      <section class="page" id="page-learn">
+        <div class="page-header">
+          <div class="page-header-inner">
+            <h1>Adaptive <span class="gradient-text">Learning Modules</span></h1>
+            <p>AI-generated content tailored to your level. Choose a topic and let the AI teach you.</p>
+          </div>
+        </div>
+        <div class="learn-container">
+          <div class="learn-sidebar">
+            <div class="sidebar-section">
+              <h3>Topic Search</h3>
+              <div class="search-box">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"/></svg>
+                <input type="text" id="topicSearch" placeholder="Search topics..." class="search-input" />
+              </div>
+            </div>
+            <div class="sidebar-section">
+              <h3>Categories</h3>
+              <div class="category-list" id="categoryList">
+                <button class="cat-btn active" data-cat="all">All Topics</button>
+                <button class="cat-btn" data-cat="molecular">🔬 Molecular</button>
+                <button class="cat-btn" data-cat="genetics">🧬 Genetics</button>
+                <button class="cat-btn" data-cat="microbiology">🦠 Microbiology</button>
+                <button class="cat-btn" data-cat="biochemistry">⚗️ Biochemistry</button>
+                <button class="cat-btn" data-cat="techniques">🧪 Lab Techniques</button>
+                <button class="cat-btn" data-cat="biotech">💊 Applied Biotech</button>
+              </div>
+            </div>
+            <div class="sidebar-section">
+              <h3>Custom Topic</h3>
+              <input type="text" id="customTopicInput" placeholder="Enter any biotech topic..." class="form-input" />
+              <button class="btn btn-primary btn-sm mt-2" id="generateCustomBtn">Generate Content</button>
+            </div>
+          </div>
+
+          <div class="learn-main">
+            <div class="topics-grid" id="topicsGrid"></div>
+            <div class="content-viewer" id="contentViewer" style="display:none;">
+              <button class="back-btn" id="backToTopics">← Back to Topics</button>
+              <div class="content-header">
+                <div class="content-title-area">
+                  <div class="content-icon-lg" id="contentIconLg"></div>
+                  <div>
+                    <h2 id="contentTitle"></h2>
+                    <div class="content-meta">
+                      <span class="meta-badge" id="contentLevel"></span>
+                      <span class="meta-badge" id="contentCategory"></span>
+                      <span class="read-time" id="contentReadTime"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="content-actions">
+                  <button class="icon-btn" id="bookmarkBtn" title="Bookmark">🔖</button>
+                  <button class="btn btn-outline btn-sm" id="quizThisBtn">Take Quiz on This →</button>
+                </div>
+              </div>
+              <div class="content-tabs">
+                <button class="tab-btn active" data-tab="content">📖 Content</button>
+                <button class="tab-btn" data-tab="summary">⚡ Quick Summary</button>
+                <button class="tab-btn" data-tab="visual">🎨 Visual Aid</button>
+                <button class="tab-btn" data-tab="keyterms">🔑 Key Terms</button>
+              </div>
+              <div class="tab-content active" id="tab-content">
+                <div class="ai-content" id="aiContent">
+                  <div class="loading-state">
+                    <div class="loading-dna">
+                      <div class="dna-strand"></div>
+                    </div>
+                    <p>AI is generating personalized content...</p>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-content" id="tab-summary">
+                <div class="ai-content" id="aiSummary"></div>
+              </div>
+              <div class="tab-content" id="tab-visual">
+                <div class="visual-diagram" id="visualDiagram"></div>
+              </div>
+              <div class="tab-content" id="tab-keyterms">
+                <div class="key-terms-grid" id="keyTermsGrid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUIZ PAGE -->
+      <section class="page" id="page-quiz">
+        <div class="page-header">
+          <div class="page-header-inner">
+            <h1>Smart <span class="gradient-text">Quiz & Assessment</span></h1>
+            <p>Adaptive questions that challenge you at just the right level. Powered by AI.</p>
+          </div>
+        </div>
+        <div class="quiz-container">
+          <!-- Quiz Setup -->
+          <div class="quiz-setup" id="quizSetup">
+            <div class="quiz-setup-grid">
+              <div class="setup-option-card">
+                <h3>Select Topic</h3>
+                <select class="form-select" id="quizTopicSelect">
+                  <option value="random">🎲 Random Mix</option>
+                  <option value="DNA Structure">🧬 DNA Structure</option>
+                  <option value="Cell Biology">🔬 Cell Biology</option>
+                  <option value="CRISPR">✂️ CRISPR-Cas9</option>
+                  <option value="PCR">⚗️ PCR Technique</option>
+                  <option value="Protein Synthesis">🔗 Protein Synthesis</option>
+                  <option value="Genetic Engineering">🧪 Genetic Engineering</option>
+                  <option value="Immunology">🛡️ Immunology</option>
+                  <option value="Stem Cells">🌱 Stem Cells</option>
+                  <option value="Enzyme Kinetics">⚗️ Enzyme Kinetics</option>
+                  <option value="Gene Therapy">💊 Gene Therapy</option>
+                  <option value="Bioinformatics">💻 Bioinformatics</option>
+                  <option value="Microbiology">🦠 Microbiology</option>
+                </select>
+              </div>
+              <div class="setup-option-card">
+                <h3>Difficulty Level</h3>
+                <div class="difficulty-selector">
+                  <button class="diff-btn" data-diff="easy" id="diffEasy">🟢 Easy</button>
+                  <button class="diff-btn active" data-diff="medium" id="diffMedium">🟡 Medium</button>
+                  <button class="diff-btn" data-diff="hard" id="diffHard">🔴 Hard</button>
+                  <button class="diff-btn" data-diff="adaptive" id="diffAdaptive">🤖 Adaptive AI</button>
+                </div>
+              </div>
+              <div class="setup-option-card">
+                <h3>Number of Questions</h3>
+                <div class="qnum-selector">
+                  <button class="qnum-btn" data-num="5">5</button>
+                  <button class="qnum-btn active" data-num="10">10</button>
+                  <button class="qnum-btn" data-num="15">15</button>
+                  <button class="qnum-btn" data-num="20">20</button>
+                </div>
+              </div>
+              <div class="setup-option-card">
+                <h3>Quiz Type</h3>
+                <div class="qtype-selector">
+                  <button class="qtype-btn active" data-type="mcq">📝 Multiple Choice</button>
+                  <button class="qtype-btn" data-type="truefalse">✅ True/False</button>
+                  <button class="qtype-btn" data-type="mixed">🔀 Mixed</button>
+                </div>
+              </div>
+            </div>
+            <div class="quiz-start-area">
+              <button class="btn btn-primary btn-large" id="startQuizBtn">
+                <span>Generate AI Quiz</span>
+                <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/></svg>
+              </button>
+            </div>
+            <div class="recent-quizzes" id="recentQuizzes">
+              <h3>Recent Quizzes</h3>
+              <div class="recent-list" id="recentQuizList"></div>
+            </div>
+          </div>
+
+          <!-- Quiz Taking -->
+          <div class="quiz-active" id="quizActive" style="display:none;">
+            <div class="quiz-header">
+              <div class="quiz-info">
+                <span id="quizTopicLabel" class="quiz-topic-badge"></span>
+                <span id="quizDiffLabel" class="quiz-diff-badge"></span>
+              </div>
+              <div class="quiz-timer" id="quizTimer">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/></svg>
+                <span id="timerDisplay">00:00</span>
+              </div>
+            </div>
+            <div class="quiz-progress-bar">
+              <div class="progress-fill" id="quizProgressFill"></div>
+              <span class="progress-text" id="quizProgressText"></span>
+            </div>
+            <div class="question-card" id="questionCard">
+              <div class="question-num" id="questionNum"></div>
+              <div class="question-text" id="questionText"></div>
+              <div class="options-grid" id="optionsGrid"></div>
+              <div class="answer-feedback" id="answerFeedback" style="display:none;">
+                <div class="feedback-header" id="feedbackHeader"></div>
+                <div class="feedback-explanation" id="feedbackExplanation"></div>
+                <button class="btn btn-primary" id="nextQuestionBtn">Next Question →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quiz Results -->
+          <div class="quiz-results" id="quizResults" style="display:none;">
+            <div class="results-header">
+              <div class="score-circle-container">
+                <svg viewBox="0 0 120 120" class="score-ring">
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(6,182,212,0.1)" stroke-width="8"/>
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="url(#scoreGrad)" stroke-width="8" 
+                    stroke-dasharray="314" id="scoreCircle" stroke-dashoffset="314" stroke-linecap="round"
+                    transform="rotate(-90 60 60)"/>
+                  <defs>
+                    <linearGradient id="scoreGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#06b6d4"/>
+                      <stop offset="100%" stop-color="#7c3aed"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div class="score-display">
+                  <span class="score-value" id="scoreValue">0%</span>
+                  <span class="score-label">Score</span>
+                </div>
+              </div>
+              <div class="results-stats">
+                <div class="rs-item correct">
+                  <span class="rs-num" id="rsCorrect">0</span>
+                  <span class="rs-label">Correct</span>
+                </div>
+                <div class="rs-item wrong">
+                  <span class="rs-num" id="rsWrong">0</span>
+                  <span class="rs-label">Wrong</span>
+                </div>
+                <div class="rs-item time">
+                  <span class="rs-num" id="rsTime">0s</span>
+                  <span class="rs-label">Time</span>
+                </div>
+              </div>
+            </div>
+            <div class="results-message" id="resultsMessage"></div>
+            <div class="results-review" id="resultsReview"></div>
+            <div class="ai-feedback-section">
+              <h3>🤖 AI Personalized Feedback</h3>
+              <div class="ai-feedback-text" id="aiFeedbackText">
+                <div class="loading-state small">Generating personalized feedback...</div>
+              </div>
+            </div>
+            <div class="results-actions">
+              <button class="btn btn-outline" id="retakeQuizBtn">🔄 Retake Quiz</button>
+              <button class="btn btn-primary" id="newQuizBtn">Generate New Quiz →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LEARNING PATH PAGE -->
+      <section class="page" id="page-path">
+        <div class="page-header">
+          <div class="page-header-inner">
+            <h1>Your Personalized <span class="gradient-text">Learning Path</span></h1>
+            <p>AI-curated curriculum based on your level, interests, and progress.</p>
+          </div>
+        </div>
+        <div class="path-container">
+          <div class="path-sidebar">
+            <div class="path-profile-card">
+              <div class="path-avatar" id="pathAvatar">S</div>
+              <div class="path-profile-info">
+                <h3 id="pathUserName">Student</h3>
+                <span class="path-level-badge" id="pathLevelBadge">School Level</span>
+              </div>
+            </div>
+            <div class="path-overall-progress">
+              <h4>Overall Progress</h4>
+              <div class="big-progress-bar">
+                <div class="big-progress-fill" id="overallProgressFill"></div>
+              </div>
+              <span class="big-progress-text" id="overallProgressText">0% Complete</span>
+            </div>
+            <div class="path-achievements">
+              <h4>Achievements</h4>
+              <div class="achievements-grid" id="achievementsGrid"></div>
+            </div>
+            <div class="path-streaks">
+              <div class="streak-card">
+                <span class="streak-icon">🔥</span>
+                <div>
+                  <span class="streak-num" id="streakNum">0</span>
+                  <span class="streak-label">Day Streak</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="path-main">
+            <div class="path-controls">
+              <button class="btn btn-primary" id="generatePathBtn">
+                🤖 Regenerate AI Path
+              </button>
+              <div class="path-filter">
+                <button class="pf-btn active" data-pf="all">All</button>
+                <button class="pf-btn" data-pf="completed">✅ Done</button>
+                <button class="pf-btn" data-pf="active">🔵 Active</button>
+                <button class="pf-btn" data-pf="locked">🔒 Upcoming</button>
+              </div>
+            </div>
+            <div class="learning-path-visual" id="learningPathVisual"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ANALYTICS DASHBOARD -->
+      <section class="page" id="page-dashboard">
+        <div class="page-header">
+          <div class="page-header-inner">
+            <h1>Feedback <span class="gradient-text">Analytics Dashboard</span></h1>
+            <p>Deep insights into your learning journey powered by AI analysis.</p>
+          </div>
+        </div>
+        <div class="dashboard-container">
+          <!-- KPI Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-icon">📚</div>
+              <div class="kpi-info">
+                <span class="kpi-value" id="kpiTopicsLearned">0</span>
+                <span class="kpi-label">Topics Learned</span>
+              </div>
+              <div class="kpi-trend positive" id="kpiTopicsTrend">↑ +2 this week</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon">📝</div>
+              <div class="kpi-info">
+                <span class="kpi-value" id="kpiQuizzesTaken">0</span>
+                <span class="kpi-label">Quizzes Taken</span>
+              </div>
+              <div class="kpi-trend positive" id="kpiQuizzesTrend">↑ +3 this week</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon">🎯</div>
+              <div class="kpi-info">
+                <span class="kpi-value" id="kpiAvgScore">0%</span>
+                <span class="kpi-label">Average Score</span>
+              </div>
+              <div class="kpi-trend" id="kpiScoreTrend">-- No data yet</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon">⏱️</div>
+              <div class="kpi-info">
+                <span class="kpi-value" id="kpiTimeSpent">0m</span>
+                <span class="kpi-label">Time Studied</span>
+              </div>
+              <div class="kpi-trend positive">↑ Active today</div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <!-- Performance Chart -->
+            <div class="dash-card wide">
+              <div class="dash-card-header">
+                <h3>📈 Quiz Performance Over Time</h3>
+                <div class="chart-legend">
+                  <span class="legend-item"><span class="legend-dot cyan"></span>Score %</span>
+                </div>
+              </div>
+              <div class="chart-container">
+                <canvas id="performanceChart"></canvas>
+                <div class="chart-empty" id="perfChartEmpty">
+                  <span>📊</span>
+                  <p>Take quizzes to see your performance trend</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Topic Mastery -->
+            <div class="dash-card">
+              <div class="dash-card-header">
+                <h3>🎯 Topic Mastery</h3>
+              </div>
+              <div class="mastery-list" id="masteryList">
+                <div class="empty-state">
+                  <span>🧬</span>
+                  <p>Learn topics to see mastery levels</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- AI Insights -->
+            <div class="dash-card">
+              <div class="dash-card-header">
+                <h3>🤖 AI Insights</h3>
+                <button class="btn btn-outline btn-sm" id="refreshInsightsBtn">Refresh</button>
+              </div>
+              <div class="insights-list" id="insightsList">
+                <div class="loading-state small">Analyzing your learning patterns...</div>
+              </div>
+            </div>
+
+            <!-- Strengths & Weaknesses -->
+            <div class="dash-card">
+              <div class="dash-card-header">
+                <h3>⚡ Strengths & Weaknesses</h3>
+              </div>
+              <div class="sw-container">
+                <div class="sw-section">
+                  <h4 class="sw-title strength">💪 Strengths</h4>
+                  <div id="strengthsList" class="sw-list"></div>
+                </div>
+                <div class="sw-section">
+                  <h4 class="sw-title weakness">⚠️ Areas to Improve</h4>
+                  <div id="weaknessesList" class="sw-list"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Activity Heatmap -->
+            <div class="dash-card wide">
+              <div class="dash-card-header">
+                <h3>📅 Learning Activity</h3>
+              </div>
+              <div class="heatmap-container" id="heatmapContainer"></div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="dash-card">
+              <div class="dash-card-header">
+                <h3>💡 AI Recommendations</h3>
+              </div>
+              <div class="recommendations-list" id="recommendationsList"></div>
+            </div>
+
+            <!-- Radar Chart -->
+            <div class="dash-card">
+              <div class="dash-card-header">
+                <h3>🕸️ Skills Radar</h3>
+              </div>
+              <div class="radar-container">
+                <canvas id="radarChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ===== AI CHATBOT WIDGET ===== -->
+    <!-- FAB Trigger Button -->
+    <button class="chat-fab" id="chatFab" aria-label="Open AI Doubt Clearance Chat">
+      <span class="chat-fab-icon chat-fab-icon--open">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          <circle cx="9" cy="10" r="1" fill="currentColor" stroke="none"/>
+          <circle cx="12" cy="10" r="1" fill="currentColor" stroke="none"/>
+          <circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <span class="chat-fab-icon chat-fab-icon--close">✕</span>
+      <span class="chat-fab-badge">AI</span>
+    </button>
+
+    <!-- Chat Panel -->
+    <div class="chat-panel" id="chatPanel" role="dialog" aria-label="AI Tutor Chat">
+      <!-- Header -->
+      <div class="chat-header">
+        <div class="chat-header-info">
+          <div class="chat-header-avatar">🤖</div>
+          <div>
+            <div class="chat-header-title">BioLearn AI Tutor</div>
+            <div class="chat-header-sub"><span class="chat-status-dot"></span>Clear your doubts instantly</div>
+          </div>
+        </div>
+        <div class="chat-header-actions">
+          <button class="chat-icon-btn" id="chatClearBtn" title="Clear chat">🗑️</button>
+          <button class="chat-icon-btn" id="chatCloseBtn" title="Close chat">✕</button>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div class="chat-messages" id="chatMessages"></div>
+
+      <!-- Suggestion Chips -->
+      <div class="chat-suggestions-wrap" id="chatSuggestionsWrap"></div>
+
+      <!-- Input Bar -->
+      <div class="chat-input-bar">
+        <textarea
+          id="chatInput"
+          class="chat-input"
+          placeholder="Ask any biotech doubt..."
+          rows="1"
+          aria-label="Type your question"
+        ></textarea>
+        <button class="chat-send-btn" id="chatSendBtn" aria-label="Send message">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <!-- ===== END CHATBOT ===== -->
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display:none;">
+      <div class="loading-content">
+        <div class="ai-thinking">
+          <div class="think-ring"></div>
+          <div class="think-ring"></div>
+          <div class="think-ring"></div>
+          <div class="think-dna">🧬</div>
+        </div>
+        <p class="loading-text" id="loadingText">AI is thinking...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/state.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/learn.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/path.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
